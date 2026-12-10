@@ -72,12 +72,29 @@ export const metadata: Metadata = {
     siteName: "Dr. Hari Adoni — Western Respiratory & Sleep",
     locale: "en_AU",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Dr. Hari Adoni (MBBS, FRACP) — Specialist Respiratory & Sleep Physician | Western Respiratory & Sleep, Perth WA",
+        type: "image/jpeg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Dr. Hari Adoni | Specialist Respiratory & Sleep Physician — Perth, WA",
     description:
       "Care for Respiratory and Sleep patients across Joondalup, Marangaroo, Canning Vale & Joondalup Health Campus. Consults in English & Tamil.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Dr. Hari Adoni (MBBS, FRACP) — Specialist Respiratory & Sleep Physician | Western Respiratory & Sleep, Perth WA",
+      },
+    ],
   },
   appleWebApp: {
     capable: true,
