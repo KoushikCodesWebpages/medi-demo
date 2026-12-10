@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #1c2a27;
+  --surface: #ffffff;
+  --surface-sage: #edf4f2;
+  --brand-teal: #3a6b61;
+  --brand-teal-dark: #254a42;
+  --brand-rose: #d6b5ac;
+  --brand-rose-dark: #9e7368;
+  --border-subtle: #d5e2de;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-sage: var(--surface-sage);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-dark: var(--brand-teal-dark);
+  --color-brand-rose: var(--brand-rose);
+  --color-brand-rose-dark: var(--brand-rose-dark);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-plus-jakarta);
+  --font-serif: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* High-contrast accessible focus ring per Modern Web Guidance */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #254a42;
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility that reveals skip links on focus */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle respiratory botanical/geometric motif inspired by the PDF footer */
+.respiratory-footer-pattern {
+  background-color: #3a6b61;
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.07) 2px, transparent 0),
+    radial-gradient(circle at 60px 60px, rgba(214, 181, 172, 0.09) 2px, transparent 0),
+    linear-gradient(135deg, rgba(37, 74, 66, 0.72) 0%, rgba(58, 107, 97, 0.96) 100%);
+  background-size: 80px 80px, 80px 80px, 100% 100%;
+}
+
+/* ==========================================================================
+   Motion & Lively Micro-Interactions (Opt-in via prefers-reduced-motion)
+   ========================================================================== */
+
+/* Native CSS Scroll-Driven Reading Progress Bar (Compositor-only scaleX) */
+.scroll-progress-bar {
+  transform-origin: 0% 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes page-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: page-scroll-progress auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
+  }
+
+  /* Hero initial entrance cascade (finite, compositor-only) */
+  @keyframes hero-enter-up {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hero-card-enter {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+      scale: 0.97;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes wave-draw {
+    from {
+      stroke-dashoffset: 600;
+      opacity: 0;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  .hero-stagger-1 {
+    animation: hero-enter-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+  .hero-stagger-2 {
+    animation: hero-enter-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+  .hero-stagger-3 {
+    animation: hero-enter-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.23s both;
+  }
+  .hero-stagger-4 {
+    animation: hero-enter-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  }
+  .hero-stagger-5 {
+    animation: hero-enter-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+  }
+  .hero-portrait-enter {
+    animation: hero-card-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+  .hero-wave-path {
+    stroke-dasharray: 600;
+    animation: wave-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+
+  /* Scroll-triggered reveal transitions */
+  .reveal-item {
+    opacity: 0;
+    transition-property: opacity, translate, scale;
+    transition-duration: 0.7s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, translate;
+  }
+
+  .reveal-item[data-direction="up"] {
+    translate: 0 24px;
+  }
+  .reveal-item[data-direction="left"] {
+    translate: -24px 0;
+  }
+  .reveal-item[data-direction="right"] {
+    translate: 24px 0;
+  }
+  .reveal-item[data-direction="scale"] {
+    translate: 0 14px;
+    scale: 0.96;
+  }
+
+  .reveal-item[data-visible="true"] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* Lively card & button tactile micro-interactions */
+  .lively-card {
+    transition:
+      translate 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease;
+  }
+
+  .lively-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 16px 34px -12px rgba(37, 74, 66, 0.14);
+    border-color: rgba(58, 107, 97, 0.42);
+  }
+
+  .lively-btn {
+    transition:
+      translate 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.15s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .lively-btn:hover {
+    translate: 0 -2px;
+  }
+
+  .lively-btn:active {
+    translate: 0 0;
+    scale: 0.98;
+  }
+}
