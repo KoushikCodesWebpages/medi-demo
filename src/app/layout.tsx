@@ -75,6 +75,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.jpg",
+        secureUrl: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "Dr. Hari Adoni (MBBS, FRACP) — Specialist Respiratory & Sleep Physician | Western Respiratory & Sleep, Perth WA",
