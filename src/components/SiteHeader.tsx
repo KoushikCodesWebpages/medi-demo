@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
   FileText,
-  Globe,
   CalendarCheck,
 } from "lucide-react";
 import { LungLogo } from "./LungLogo";
@@ -150,12 +149,6 @@ export function SiteHeader() {
           </div>
 
           <div className="flex items-center gap-x-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-white/85">
-              <Globe className="h-3.5 w-3.5 text-brand-rose" aria-hidden="true" />
-              <span>
-                English &amp; <span lang="ta">தமிழ்</span> (Tamil)
-              </span>
-            </span>
             <button
               type="button"
               onClick={handleCopyEdi}

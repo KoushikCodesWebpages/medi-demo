@@ -171,7 +171,7 @@ export function EnquiryForm() {
     }
 
     const summaryBody = [
-      `Attention: Pavitrasree Gurusamy (Practice Manager) — ${PRACTICE_INFO.formalName}`,
+      `Attention: Reception — ${PRACTICE_INFO.formalName}`,
       `Practice: ${PRACTICE_INFO.entityName} (${PRACTICE_INFO.groupName})`,
       ``,
       `Name: ${values.fullName.trim()}`,
@@ -221,10 +221,7 @@ export function EnquiryForm() {
       </h3>
       <p className="mt-1.5 text-sm text-foreground/75">
         Complete the form below to prepare a direct enquiry for{" "}
-        <strong className="font-semibold text-foreground">
-          Pavitrasree Gurusamy
-        </strong>{" "}
-        (Practice Manager) at {PRACTICE_INFO.groupName}, or phone{" "}
+        {PRACTICE_INFO.groupName} reception, or phone{" "}
         <a
           href={`tel:${PRACTICE_INFO.phoneRaw}`}
           className="font-semibold text-brand-teal-dark underline underline-offset-2"

@@ -51,7 +51,7 @@ export const PRACTICE_INFO = {
   healthlinkEdi: "wstnresp",
   qualifications: [
     {
-      code: "FRACP (2013)",
+      code: "FRACP",
       title: "Fellow of the Royal Australasian College of Physicians",
       institution: "Adult Respiratory & Sleep Medicine",
     },
@@ -74,7 +74,7 @@ export const PRACTICE_INFO = {
     {
       name: "Dr. Hari Adoni",
       role: "Specialist Respiratory & Sleep Physician",
-      credentials: "MBBS, FRACP (2013)",
+      credentials: "MBBS, FRACP",
       summary:
         "Consults across Joondalup, Marangaroo, and Canning Vale clinics (in-person and telehealth), and provides public, private, and inpatient care at Joondalup Health Campus.",
     },
@@ -215,7 +215,7 @@ export const PRACTICE_INFO = {
     },
     {
       name: "Ramsay Private at Joondalup Health Campus",
-      role: "Private Inpatient Care, Sleep Studies & Bronchoscopic Procedures",
+      role: "Private Inpatient Care & Bronchoscopic Procedures",
       location: "Joondalup, WA",
     },
   ],

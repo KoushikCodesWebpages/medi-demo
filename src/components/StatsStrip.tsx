@@ -13,9 +13,9 @@ interface StatItem {
 
 const STATS: StatItem[] = [
   {
-    value: 2013,
-    label: "FRACP Fellowship",
-    sublabel: "Royal Australasian College of Physicians",
+    value: 2,
+    label: "Hospital Affiliations",
+    sublabel: "Joondalup Health Campus & Ramsay Private",
     icon: Award,
   },
   {

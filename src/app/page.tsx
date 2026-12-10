@@ -83,7 +83,7 @@ export default function HomePage() {
                   <p className="mt-2.5 text-lg font-semibold text-brand-teal sm:text-xl">
                     {PRACTICE_INFO.specialtyTitle}{" "}
                     <span className="font-normal text-foreground/70">
-                      &mdash; MBBS, FRACP (2013)
+                      &mdash; MBBS, FRACP
                     </span>
                   </p>
 
@@ -203,7 +203,7 @@ export default function HomePage() {
                           {PRACTICE_INFO.formalName}
                         </h2>
                         <p className="text-xs font-medium text-brand-teal-dark">
-                          MBBS (Rajiv Gandhi University) &middot; FRACP (2013)
+                          MBBS (Rajiv Gandhi University) &middot; FRACP
                         </p>
                       </div>
                       <span className="inline-flex items-center rounded-full bg-surface-sage px-2.5 py-1 text-xs font-semibold text-brand-teal-dark">
@@ -621,8 +621,8 @@ export default function HomePage() {
                   </h3>
                   <p className="mt-1.5 text-sm text-foreground/80">
                     Dr Adoni holds public and private specialist roles providing
-                    acute respiratory inpatient management, attended sleep
-                    studies, and bronchoscopic procedures.
+                    acute respiratory inpatient management and bronchoscopic
+                    procedures.
                   </p>
                 </div>
 
@@ -735,21 +735,6 @@ export default function HomePage() {
                         </dd>
                       </div>
                     </div>
-
-                    <div className="flex items-start gap-3">
-                      <Users
-                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-foreground/65">
-                          Practice Manager
-                        </dt>
-                        <dd className="mt-0.5 font-medium text-foreground">
-                          Pavitrasree Gurusamy
-                        </dd>
-                      </div>
-                    </div>
                   </dl>
                 </div>
 
@@ -764,9 +749,8 @@ export default function HomePage() {
                       {PRACTICE_INFO.formalName}
                     </strong>{" "}
                     are welcomed via Healthlink EDI, fax, or email. Urgent
-                    clinical consultations and procedural referrals (EBUS,
-                    bronchoscopy, pleural disease, sleep studies) can be flagged
-                    directly with our Practice Manager.
+                    clinical consultations can be flagged directly via phone and
+                    will be actioned within 48 hours.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     <CopyEdiButton ediCode={PRACTICE_INFO.healthlinkEdi} />
