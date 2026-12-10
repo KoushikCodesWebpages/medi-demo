@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   MapPin,
   ExternalLink,
@@ -16,10 +16,25 @@ export function ClinicsExplorer() {
     PRACTICE_INFO.clinics[0].id
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const mapCardRef = useRef<HTMLDivElement>(null);
 
   const activeClinic =
     PRACTICE_INFO.clinics.find((c) => c.id === activeClinicId) ??
     PRACTICE_INFO.clinics[0];
+
+  const handleSelectClinic = (id: string, scrollIntoViewOnMobile = false) => {
+    setActiveClinicId(id);
+    if (
+      scrollIntoViewOnMobile &&
+      typeof window !== "undefined" &&
+      window.innerWidth < 1024
+    ) {
+      mapCardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  };
 
   const handleCopyAddress = async (id: string, fullAddress: string) => {
     try {
@@ -36,7 +51,7 @@ export function ClinicsExplorer() {
   )}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
-    <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Interactive Clinic Selection Cards */}
       <div className="lg:col-span-5 flex flex-col gap-4">
         {PRACTICE_INFO.clinics.map((clinic) => {
@@ -70,16 +85,16 @@ export function ClinicsExplorer() {
 
                 <button
                   type="button"
-                  onClick={() => setActiveClinicId(clinic.id)}
+                  onClick={() => handleSelectClinic(clinic.id, true)}
                   aria-pressed={isSelected}
-                  className={`lively-btn inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                  className={`lively-btn inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                     isSelected
                       ? "bg-surface-sage text-brand-teal-dark"
                       : "border border-border-subtle bg-background text-foreground/80 hover:border-brand-teal/50"
                   }`}
                 >
                   <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{isSelected ? "Showing on Map" : "Preview Map"}</span>
+                  <span>{isSelected ? "Showing" : "Preview Map"}</span>
                 </button>
               </div>
 
@@ -92,14 +107,14 @@ export function ClinicsExplorer() {
                 </span>
               </address>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border-subtle/70 pt-3.5">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle/70 pt-3.5">
                 <a
                   href={clinic.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-10 items-center gap-1.5 text-xs font-semibold text-brand-teal-dark hover:text-brand-teal underline underline-offset-4"
                 >
-                  <span>View {clinic.suburb} clinic on Google Maps</span>
+                  <span>Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
 
@@ -135,17 +150,46 @@ export function ClinicsExplorer() {
       </div>
 
       {/* Right: Interactive Live Map Preview Card */}
-      <div className="lg:col-span-7 flex flex-col rounded-3xl border border-border-subtle bg-surface overflow-hidden shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-background/80 px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-teal text-white">
+      <div
+        ref={mapCardRef}
+        className="lg:col-span-7 flex flex-col rounded-3xl border border-border-subtle bg-surface overflow-hidden shadow-sm scroll-mt-28"
+      >
+        {/* Quick Suburb Switcher Tabs for Mobile/Tablet */}
+        <div
+          role="group"
+          aria-label="Quick map clinic selector"
+          className="flex lg:hidden border-b border-border-subtle bg-background/70 p-2 gap-1.5 overflow-x-auto"
+        >
+          {PRACTICE_INFO.clinics.map((clinic) => {
+            const active = clinic.id === activeClinic.id;
+            return (
+              <button
+                key={clinic.id}
+                type="button"
+                onClick={() => handleSelectClinic(clinic.id, false)}
+                aria-pressed={active}
+                className={`min-h-10 flex-1 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "bg-brand-teal text-white shadow-2xs"
+                    : "bg-surface text-foreground/80 border border-border-subtle"
+                }`}
+              >
+                {clinic.suburb}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-background/80 px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-teal text-white">
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-teal">
+            <div className="min-w-0">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-brand-teal">
                 Interactive Location Preview
               </p>
-              <h3 className="font-serif text-lg font-semibold text-foreground">
+              <h3 className="truncate font-serif text-base sm:text-lg font-semibold text-foreground">
                 {activeClinic.suburb} &mdash; {activeClinic.facility}
               </h3>
             </div>
@@ -153,21 +197,21 @@ export function ClinicsExplorer() {
 
           <a
             href="#contact"
-            className="lively-btn inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand-teal px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal-dark"
+            className="lively-btn inline-flex min-h-10 w-full sm:w-auto items-center justify-center gap-1.5 rounded-full bg-brand-teal px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal-dark"
           >
             <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Book at {activeClinic.suburb}</span>
           </a>
         </div>
 
-        <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] bg-surface-sage/50">
+        <div className="relative flex-1 min-h-[280px] sm:min-h-[380px] lg:min-h-[420px] bg-surface-sage/50">
           <iframe
             key={activeClinic.id}
             title={`Map showing ${activeClinic.suburb} consulting clinic at ${activeClinic.fullAddress}`}
             src={embedMapUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full min-h-[340px] sm:min-h-[420px] border-0"
+            className="h-full w-full min-h-[280px] sm:min-h-[380px] lg:min-h-[420px] border-0"
           />
         </div>
       </div>

@@ -63,7 +63,6 @@ function AnimatedNumber({
 
     const tick = (now: number) => {
       const elapsed = Math.min(1, (now - startTime) / duration);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - elapsed, 3);
       const current = Math.round(startValue + (target - startValue) * eased);
       setDisplay(current);
@@ -98,7 +97,7 @@ export function StatsStrip() {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -107,31 +106,31 @@ export function StatsStrip() {
   return (
     <div
       ref={containerRef}
-      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-8 relative z-10"
+      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 relative z-10"
     >
-      <dl className="grid grid-cols-1 gap-4 rounded-3xl border border-border-subtle bg-surface p-5 shadow-md sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
+      <dl className="grid grid-cols-2 gap-3 rounded-2xl sm:rounded-3xl border border-border-subtle bg-surface p-3.5 shadow-md sm:gap-4 sm:p-6 lg:grid-cols-4">
         {STATS.map((stat) => {
           const Icon = stat.icon;
           return (
             <div
               key={stat.label}
-              className="lively-card flex items-start gap-3.5 rounded-2xl border border-border-subtle/70 bg-background/75 p-4"
+              className="lively-card flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5 rounded-xl sm:rounded-2xl border border-border-subtle/70 bg-background/75 p-3 sm:p-4"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-sage text-brand-teal">
-                <Icon className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-surface-sage text-brand-teal">
+                <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </div>
-              <div>
-                <dd className="font-serif text-2xl font-bold tracking-tight text-brand-teal-dark sm:text-3xl">
+              <div className="min-w-0">
+                <dd className="font-serif text-xl sm:text-3xl font-bold tracking-tight text-brand-teal-dark">
                   <AnimatedNumber
                     target={stat.value}
                     suffix={stat.suffix}
                     active={inView}
                   />
                 </dd>
-                <dt className="text-sm font-semibold text-foreground">
+                <dt className="text-xs sm:text-sm font-semibold text-foreground leading-snug">
                   {stat.label}
                 </dt>
-                <p className="mt-0.5 text-xs text-foreground/70">
+                <p className="mt-0.5 text-[11px] sm:text-xs text-foreground/70 leading-snug">
                   {stat.sublabel}
                 </p>
               </div>

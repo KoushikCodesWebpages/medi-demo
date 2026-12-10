@@ -28,6 +28,7 @@ import { StatsStrip } from "@/components/StatsStrip";
 import { BreathingGuide } from "@/components/BreathingGuide";
 import { ProceduresShowcase } from "@/components/ProceduresShowcase";
 import { ClinicsExplorer } from "@/components/ClinicsExplorer";
+import { MobileQuickBar } from "@/components/MobileQuickBar";
 import { PRACTICE_INFO } from "@/data/practiceData";
 
 export default function HomePage() {
@@ -37,7 +38,7 @@ export default function HomePage() {
 
       <main id="main-content" className="flex-1">
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-surface-sage/90 via-background to-background pt-12 pb-20 sm:pt-16 sm:pb-28">
+        <section className="relative overflow-hidden border-b border-border-subtle bg-gradient-to-b from-surface-sage/90 via-background to-background pt-8 pb-14 sm:pt-16 sm:pb-28">
           {/* Decorative Ambient Background Accents & Drawn Respiratory Wave */}
           <div
             aria-hidden="true"
@@ -106,10 +107,10 @@ export default function HomePage() {
                 </p>
 
                 {/* Primary CTAs with tactile lift & arrow slide */}
-                <div className="hero-stagger-4 mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="hero-stagger-4 mt-7 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
                   <a
                     href="#contact"
-                    className="lively-btn group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-teal px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-brand-teal-dark"
+                    className="lively-btn group inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-brand-teal px-6 py-3 text-base font-semibold text-white shadow-sm hover:bg-brand-teal-dark"
                   >
                     <span>Appointments &amp; Referrals</span>
                     <ArrowRight
@@ -119,14 +120,14 @@ export default function HomePage() {
                   </a>
                   <a
                     href={`tel:${PRACTICE_INFO.phoneRaw}`}
-                    className="lively-btn inline-flex min-h-12 items-center gap-2.5 rounded-full border border-brand-teal/35 bg-surface px-6 py-3 text-base font-semibold text-brand-teal-dark hover:bg-surface-sage"
+                    className="lively-btn inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-brand-teal/35 bg-surface px-6 py-3 text-base font-semibold text-brand-teal-dark hover:bg-surface-sage"
                   >
                     <Phone className="h-4 w-4 text-brand-teal" aria-hidden="true" />
                     <span>{PRACTICE_INFO.phoneDisplay}</span>
                   </a>
                   <a
                     href="#locations"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-foreground/80 hover:text-brand-teal-dark underline underline-offset-4 transition-colors"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground/80 hover:text-brand-teal-dark underline underline-offset-4 transition-colors"
                   >
                     <MapPin className="h-4 w-4 text-brand-teal" aria-hidden="true" />
                     <span>Explore 3 Metro Clinics</span>
@@ -171,16 +172,16 @@ export default function HomePage() {
               <div className="lg:col-span-5 hero-portrait-enter">
                 <div className="lively-card group relative overflow-hidden rounded-3xl border border-border-subtle bg-surface shadow-md">
                   {/* Framed Portrait Header */}
-                  <div className="relative flex flex-col items-center bg-gradient-to-b from-surface-sage via-surface-sage/50 to-brand-rose/18 px-6 pt-7 pb-0 border-b border-border-subtle">
+                  <div className="relative flex flex-col items-center bg-gradient-to-b from-surface-sage via-surface-sage/50 to-brand-rose/18 px-5 sm:px-6 pt-5 sm:pt-7 pb-0 border-b border-border-subtle">
                     {/* Floating Brand Logo Badge */}
-                    <div className="absolute top-4 right-4 flex items-center gap-2 rounded-2xl border border-border-subtle bg-surface/95 px-3 py-1.5 shadow-2xs">
-                      <LungLogo className="h-6 w-6 object-contain" size={28} priority />
-                      <span className="text-xs font-semibold text-brand-teal-dark">
+                    <div className="self-end sm:self-auto sm:absolute sm:top-4 sm:right-4 flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-border-subtle bg-surface/95 px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-2xs">
+                      <LungLogo className="h-5 w-5 sm:h-6 sm:w-6 object-contain" size={28} priority />
+                      <span className="text-[11px] sm:text-xs font-semibold text-brand-teal-dark">
                         {PRACTICE_INFO.tagline}
                       </span>
                     </div>
 
-                    <div className="relative mt-4 flex w-full max-w-[270px] justify-center">
+                    <div className="relative mt-2 sm:mt-4 flex w-full max-w-[230px] sm:max-w-[270px] justify-center">
                       <Image
                         src="/images/dr-hari-adoni.png"
                         alt="Dr. Hari Adoni, Specialist Respiratory and Sleep Physician"
@@ -188,8 +189,8 @@ export default function HomePage() {
                         height={464}
                         priority
                         fetchPriority="high"
-                        sizes="(max-width: 768px) 240px, 270px"
-                        className="h-auto w-60 sm:w-64 object-contain drop-shadow-sm transition-transform duration-500 group-hover:scale-[1.02]"
+                        sizes="(max-width: 640px) 210px, 270px"
+                        className="h-auto w-52 sm:w-64 object-contain drop-shadow-sm transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
                   </div>
@@ -788,7 +789,7 @@ export default function HomePage() {
 
       {/* FOOTER — Inspired by Western Respiratory & Sleep PDF Footer */}
       <footer className="respiratory-footer-pattern text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-8 md:grid-cols-12">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
@@ -893,6 +894,8 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      <MobileQuickBar />
     </>
   );
 }

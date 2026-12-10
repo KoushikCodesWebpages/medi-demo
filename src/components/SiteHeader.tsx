@@ -121,8 +121,8 @@ export function SiteHeader() {
 
       {/* Top Clinical Utility Bar */}
       <div className="bg-brand-teal-dark text-white/95 text-xs sm:text-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
               href={`tel:${PRACTICE_INFO.phoneRaw}`}
               className="inline-flex items-center gap-1.5 font-medium hover:text-brand-rose transition-colors py-0.5"
@@ -149,7 +149,7 @@ export function SiteHeader() {
             </a>
           </div>
 
-          <div className="flex items-center gap-x-4">
+          <div className="flex items-center gap-x-3">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-white/85">
               <Globe className="h-3.5 w-3.5 text-brand-rose" aria-hidden="true" />
               <span>
@@ -159,11 +159,11 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={handleCopyEdi}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-0.5 text-xs font-medium text-white hover:bg-white/22 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-0.5 text-[11px] sm:text-xs font-medium text-white hover:bg-white/22 transition-colors cursor-pointer"
               aria-label={`Copy Healthlink EDI code ${PRACTICE_INFO.healthlinkEdi}`}
             >
               <span>
-                Healthlink EDI:{" "}
+                EDI:{" "}
                 <code className="font-mono font-semibold text-brand-rose">
                   {PRACTICE_INFO.healthlinkEdi}
                 </code>
@@ -185,30 +185,30 @@ export function SiteHeader() {
 
       {/* Main Navigation Row */}
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 transition-[padding] duration-200 ${
-          isScrolled ? "py-2.5" : "py-3.5"
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 transition-[padding] duration-200 ${
+          isScrolled ? "py-2.5" : "py-3 sm:py-3.5"
         }`}
       >
         <a
           href="#top"
-          className="group flex items-center gap-3 rounded-lg py-1"
+          className="group flex min-w-0 items-center gap-2.5 sm:gap-3 rounded-lg py-0.5"
         >
           <LungLogo
-            className="h-11 w-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-108"
+            className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-108"
             priority
           />
-          <div className="flex flex-col">
-            <span className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-foreground leading-tight">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-serif text-base sm:text-xl font-semibold tracking-tight text-foreground leading-tight">
               {PRACTICE_INFO.formalName}
             </span>
-            <span className="text-xs font-medium text-brand-teal tracking-wide">
+            <span className="truncate text-[11px] sm:text-xs font-medium text-brand-teal tracking-wide">
               MBBS, FRACP &middot; {PRACTICE_INFO.groupName}
             </span>
           </div>
         </a>
 
         {/* Primary Navigation Landmark */}
-        <nav aria-label="Primary" className="flex items-center gap-2">
+        <nav aria-label="Primary" className="flex shrink-0 items-center gap-2">
           <ul className="hidden xl:flex items-center gap-1" role="list">
             {NAV_LINKS.map((item) => {
               const isCurrent = activeSection === item.sectionId;
@@ -244,7 +244,7 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
-            className="inline-flex xl:hidden min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-foreground hover:bg-surface-sage transition-colors cursor-pointer"
+            className="inline-flex xl:hidden min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-surface px-3 py-2 text-sm font-medium text-foreground hover:bg-surface-sage transition-colors cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -267,11 +267,11 @@ export function SiteHeader() {
         />
       </div>
 
-      {/* Collapsible Mobile/Tablet Navigation Panel */}
+      {/* Collapsible Mobile/Tablet Navigation Panel (scroll-safe on short screens) */}
       <div
         id="mobile-nav-panel"
         hidden={!mobileOpen}
-        className="xl:hidden border-t border-border-subtle bg-surface px-4 pt-3 pb-5 shadow-lg sm:px-6"
+        className="xl:hidden max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-t border-border-subtle bg-surface px-4 pt-3 pb-5 shadow-lg sm:px-6"
       >
         <ul className="flex flex-col gap-1" role="list">
           {NAV_LINKS.map((item) => {
@@ -282,7 +282,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isCurrent ? "location" : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex min-h-12 items-center rounded-lg px-3.5 py-2.5 text-base font-medium transition-colors ${
+                  className={`flex min-h-12 items-center rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors ${
                     isCurrent
                       ? "bg-surface-sage font-semibold text-brand-teal-dark"
                       : "text-foreground hover:bg-surface-sage hover:text-brand-teal-dark"
@@ -303,12 +303,19 @@ export function SiteHeader() {
             <span>Call {PRACTICE_INFO.phoneDisplay}</span>
           </a>
           <a
+            href={`mailto:${PRACTICE_INFO.email}`}
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-background px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-surface-sage transition-colors"
+          >
+            <Mail className="h-4 w-4 text-brand-teal" aria-hidden="true" />
+            <span>Email Reception</span>
+          </a>
+          <a
             href="#contact"
             onClick={() => setMobileOpen(false)}
             className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-teal-dark transition-colors"
           >
             <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Send Enquiry</span>
+            <span>Book / Refer</span>
           </a>
         </div>
       </div>
