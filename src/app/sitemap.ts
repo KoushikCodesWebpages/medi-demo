@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { PRACTICE_INFO } from "@/data/practiceData";
+import { getSiteUrl } from "@/data/practiceData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = getSiteUrl();
   return [
     {
-      url: PRACTICE_INFO.preferredWebsite,
+      url: siteUrl,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,

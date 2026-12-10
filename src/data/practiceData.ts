@@ -221,3 +221,15 @@ export const PRACTICE_INFO = {
   ],
   groupMetroNetwork: ["Canning Vale", "Joondalup", "Marangaroo", "Yokine"],
 } as const;
+
+/**
+ * Resolves the active deployment origin (Netlify's URL env var or NEXT_PUBLIC_SITE_URL),
+ * falling back to the preferred production domain.
+ */
+export function getSiteUrl(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.URL ||
+    PRACTICE_INFO.preferredWebsite;
+  return raw.replace(/\/+$/, "");
+}

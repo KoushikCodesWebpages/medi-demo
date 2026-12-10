@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
-import { PRACTICE_INFO } from "@/data/practiceData";
+import { PRACTICE_INFO, getSiteUrl } from "@/data/practiceData";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -21,8 +21,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(PRACTICE_INFO.preferredWebsite),
+  metadataBase: new URL(siteUrl),
   title: {
     default:
       "Dr. Hari Adoni | Specialist Respiratory & Sleep Physician — Perth, WA",
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
     title: "Dr. Hari Adoni | Specialist Respiratory & Sleep Physician (MBBS, FRACP)",
     description:
       "Specialist Respiratory & Sleep Medicine across Joondalup, Marangaroo, Canning Vale, and Joondalup Health Campus, Western Australia. T (08) 6200 0877 · Healthlink EDI: wstnresp.",
-    url: PRACTICE_INFO.preferredWebsite,
+    url: siteUrl,
     siteName: "Dr. Hari Adoni — Western Respiratory & Sleep",
     locale: "en_AU",
     type: "website",

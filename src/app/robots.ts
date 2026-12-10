@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { PRACTICE_INFO } from "@/data/practiceData";
+import { getSiteUrl } from "@/data/practiceData";
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = getSiteUrl();
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${PRACTICE_INFO.preferredWebsite}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
